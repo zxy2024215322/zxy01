@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #121212;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: "Microsoft YaHei", sans-serif;
+            position: relative;
+        }
+        /* 主内容区 */
+        .birthday-main {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 顶部手写文字 */
+        .top-text {
+            font-size: 42px;
+            color: #fff;
+            font-family: "Segoe Script", cursive;
+            text-shadow: 0 0 12px rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+        }
+        /* 蛋糕手绘样式 */
+        .cake-container {
+            position: relative;
+        }
+        .cake {
+            width: 240px;
+            height: 280px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><path fill="none" stroke="%23ffd700" stroke-width="2" d="M20 60h60v20H20zM15 80h70v25H15zM45 40v-20h10v20"/><circle cx="50" cy="20" r="3" fill="%23ff6666"/><path fill="none" stroke="%23ffd700" stroke-width="1.5" d="M25 65a5 3 0 0 0 10 0 5 3 0 0 0 10 0 5 3 0 0 0 10 0 5 3 0 0 0 10 0 5 3 0 0 0 10 0"/></svg>') no-repeat center;
+            background-size: contain;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+        }
+        /* 侧边文案 */
+        .side-text-left, .side-text-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #fff;
+            font-family: "cursive", sans-serif;
+            line-height: 1.8;
+            white-space: nowrap;
+        }
+        .side-text-left { left: -240px; }
+        .side-text-right { right: -240px; }
+        /* 气球和彩片容器 */
+        .balloons, .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        /* 气球样式 */
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 8s linear infinite;
+            opacity: 0.9;
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 25px;
+            background: rgba(255,255,255,0.6);
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* 彩片样式 */
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            animation: fall 5s linear infinite;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 主生日内容 -->
+    <div class="birthday-main">
+        <div class="top-text">Happy Birthday</div>
+        <div class="cake-container">
+            <div class="cake"></div>
+            <div class="side-text-left">
+                “傻狗 美好的事物<br>一定会在<br>新的一岁如约而至”<br>天天开心！
+            </div>
+            <div class="side-text-right">
+                    答应我的视频<br>答应我的漂亮饭...<br>还有好多好多<br>这辈子都还不完了！<br>我们要一直在一起！
+            </div>
+        </div>
+    </div>
+
+    <!-- 气球容器 -->
+    <div class="balloons" id="balloons"></div>
+    <!-- 彩片容器 -->
+    <div class="confetti" id="confetti"></div>
+
+    <script>
+        // 气球颜色
+        const balloonColors = ['#ff99bb', '#ffcc00', '#ffffff', '#66ddff', '#ff6666'];
+        // 生成气球
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = `${Math.random() * 100}%`;
+            balloon.style.backgroundColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            balloon.style.animationDuration = `${Math.random() * 5 + 6}s`;
+            balloon.style.animationDelay = `${Math.random() * 3}s`;
+            document.getElementById('balloons').appendChild(balloon);
+        }
+        // 生成彩片
+        const confettiColors = ['#ff3366', '#ffcc00', '#33ff99', '#33ccff', '#ffffff', '#ff9933'];
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti-piece';
+            confetti.style.left = `${Math.random() * 100}%`;
+            confetti.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+            confetti.style.animationDuration = `${Math.random() * 4 + 4}s`;
+            confetti.style.animationDelay = `${Math.random() * 2}s`;
+            document.getElementById('confetti').appendChild(confetti);
+        }
+        // 批量生成
+        for (let i = 0; i < 15; i++) createBalloon();
+        for (let i = 0; i < 60; i++) createConfetti();
+    </script>
+</body>
+</html>
